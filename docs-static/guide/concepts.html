@@ -456,9 +456,9 @@ coefficient (MCC).</p>
 <h2>Family graph and splits<a class="headerlink" href="#family-graph-and-splits" title="Link to this heading">#</a></h2>
 <p>A <strong>link</strong> from family A to family B records that seed sequences of A match the model of B. Each link
 keeps the number of sequences that match and their E-values. A <strong>component</strong> is a set of families
-that are joined by links that meet a threshold, or by belonging to the same clan. A family with no link
-is a component of its own. A row with no Rfam family, because no scan hit meets <code class="docutils literal notranslate"><span class="pre">member_evalue</span></code>, has no links to
-follow, so the rows with the same sequence form one component.</p>
+that are joined by links that meet a threshold, or by belonging to the same clan. A family that nothing joins
+is a component of its own. The rows with no Rfam family, because no scan hit meets <code class="docutils literal notranslate"><span class="pre">member_evalue</span></code>, are together
+in <code class="docutils literal notranslate"><span class="pre">component_0</span></code>, which goes to the last split.</p>
 <p>A <strong>split</strong> is one of the sets that a dataset is divided into. By default the splits are train, valid
 (validation) and test, and a dataset can name its own. Each component is assigned to one split, and all
 families of a component receive the same split. <strong>Leakage</strong> occurs when sequences that are related

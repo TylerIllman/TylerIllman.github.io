@@ -472,7 +472,7 @@ fields of HitLike, so that <code class="docutils literal notranslate"><span clas
 <td><p>Read a cmscan --tblout table (format 1), in table order.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#firna.io.hits.HitTable.to_dataframe" title="firna.io.hits.HitTable.to_dataframe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_dataframe</span></code></a>()</p></td>
-<td><p>Return Hits as a DataFrame, one row per hit, with a column per Hit field and strand.</p></td>
+<td><p>Return the hits as a DataFrame, one row per hit, with a column per Hit field and strand.</p></td>
 </tr>
 </tbody>
 </table>
@@ -538,7 +538,8 @@ fields of HitLike, so that <code class="docutils literal notranslate"><span clas
 <dl class="py method">
 <dt class="sig sig-object py" id="firna.io.hits.HitTable.to_dataframe">
 <span class="sig-name descname"><span class="pre">to_dataframe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#firna.io.hits.HitTable.to_dataframe" title="Link to this definition">#</a></dt>
-<dd><p>Return Hits as a DataFrame, one row per hit, with a column per Hit field and strand.</p>
+<dd><p>Return the hits as a DataFrame, one row per hit, with a column per Hit field and strand.</p>
+<p>A ReferenceHit gives the row of the Hit that it holds.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><em>DataFrame</em></a></p>

@@ -383,9 +383,6 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Internal</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../benchmark/compare.html">firna benchmark compare</a></li>
-
-
-
 <li class="toctree-l1"><a class="reference internal" href="make-seed-fasta.html">firna dataset make-seed-fasta</a></li>
 <li class="toctree-l1"><a class="reference internal" href="link-families.html">firna dataset link-families</a></li>
 <li class="toctree-l1"><a class="reference internal" href="find-components.html">firna dataset find-components</a></li>
@@ -457,7 +454,7 @@
 <p>Make the assignment of a dataset from a scan of the Rfam seed sequences, in one command.</p>
 <section id="synopsis">
 <h2>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading">#</a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">firna</span> <span class="n">dataset</span> <span class="n">make</span><span class="o">-</span><span class="n">assignment</span> <span class="p">[</span><span class="o">--</span><span class="n">scan</span> <span class="n">TABLE</span> <span class="o">...</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">link</span><span class="o">-</span><span class="n">evalue</span> <span class="n">E</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">fraction</span> <span class="n">F</span> <span class="o">|</span> <span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">sequences</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">clans</span><span class="p">]</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">firna</span> <span class="n">dataset</span> <span class="n">make</span><span class="o">-</span><span class="n">assignment</span> <span class="p">[</span><span class="o">--</span><span class="n">scan</span> <span class="n">TABLE</span> <span class="o">...</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">link</span><span class="o">-</span><span class="n">evalue</span> <span class="n">E</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">sequences</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">clans</span><span class="p">]</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -476,13 +473,12 @@ hits the model of family B is a link from A to B. The links keep every hit up to
 reports, so the choice of how strict to be is made in the next step and can be changed without making them again.</p></li>
 <li><p><a class="reference internal" href="find-components.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">find-components</span></code></span></a> joins the families that are linked by enough seed sequences, and the
 families of one Rfam clan, into components. A link counts when its E-value is at most <code class="docutils literal notranslate"><span class="pre">--link-evalue</span></code> and when
-either at least the share <code class="docutils literal notranslate"><span class="pre">--min-fraction</span></code> or at least <code class="docutils literal notranslate"><span class="pre">--min-sequences</span></code> of the source family’s seed sequences
-hit the target. <code class="docutils literal notranslate"><span class="pre">--no-clans</span></code> leaves the clans out.</p></li>
-<li><p><a class="reference internal" href="split-components.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">split-components</span></code></span></a> gives each component one of the splits with an integer linear program,
+at least <code class="docutils literal notranslate"><span class="pre">--min-sequences</span></code> of the source family’s seed sequences hit the target. <code class="docutils literal notranslate"><span class="pre">--no-clans</span></code> leaves the clans out.</p></li>
+<li><p><a class="reference internal" href="split-components.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">split-components</span></code></span></a> gives each component one of the splits with an integer linear program, counting rows or, with <code class="docutils literal notranslate"><span class="pre">--split-by</span> <span class="pre">families</span></code>, families,
 so that the rows of every stage approach the ratios of the dataset config. A component is never divided.</p></li>
 </ol>
 <p>A step whose output was made from the same inputs and settings is kept, and a different one is refused until
-<code class="docutils literal notranslate"><span class="pre">--overwrite</span></code> is given, which replaces only that step. Changing <code class="docutils literal notranslate"><span class="pre">--link-evalue</span></code>, <code class="docutils literal notranslate"><span class="pre">--min-fraction</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--overwrite</span></code> is given, which replaces only that step. Changing <code class="docutils literal notranslate"><span class="pre">--link-evalue</span></code>,
 <code class="docutils literal notranslate"><span class="pre">--min-sequences</span></code> or <code class="docutils literal notranslate"><span class="pre">--no-clans</span></code> therefore joins the components and splits them again without reading the scan
 again.</p>
 <p>The settings the families were linked and grouped with are written at the top of <code class="docutils literal notranslate"><span class="pre">assignment.tsv</span></code>, in a line that
@@ -518,29 +514,29 @@ written beside that config.</p>
 <td><p></p></td>
 <td><p>with –criterion evalue, the largest E-value of a seed hit that counts, at most 10 (default: 0.01)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--min-fraction</span> <span class="pre">F</span></code></p></td>
-<td><p>0.2</p></td>
-<td><p>the share of the source family’s seed sequences that must hit the target for a link to join two families, above 0 and at most 1 (default: 0.2)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--min-sequences</span> <span class="pre">N</span></code></p></td>
+<td><p>1</p></td>
+<td><p>join two families when at least this many of the source family’s seed sequences hit the target (default: 1)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--min-sequences</span> <span class="pre">N</span></code></p></td>
-<td><p></p></td>
-<td><p>join two families when at least this many of the source family’s seed sequences hit the target, however large the family is, instead of a share of them</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-clans</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-clans</span></code></p></td>
 <td><p></p></td>
 <td><p>do not join the families of an Rfam clan (default: every family of a clan is joined)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--cm</span> <span class="pre">CM</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--cm</span> <span class="pre">CM</span></code></p></td>
 <td><p></p></td>
 <td><p>Rfam.cm, for the gathering thresholds (default: data/rfam/Rfam.cm)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--rfam-seed</span> <span class="pre">RFAM_SEED</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--rfam-seed</span> <span class="pre">RFAM_SEED</span></code></p></td>
 <td><p></p></td>
 <td><p>Rfam.seed, for the list of families and their clans (default: data/rfam/Rfam.seed)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--time-limit</span> <span class="pre">SECONDS</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--time-limit</span> <span class="pre">SECONDS</span></code></p></td>
 <td><p>60</p></td>
 <td><p>how long the solver may improve the split (default: 60)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--split-by</span> <span class="pre">SPLIT_BY</span></code></p></td>
+<td><p>rows</p></td>
+<td><p>what the ratios count: rows for the rows of each stage, or families for the families with rows in each stage, however many rows they hold (default: rows)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--seed</span> <span class="pre">SEED</span></code></p></td>
 <td><p>0</p></td>
@@ -580,8 +576,8 @@ written beside that config.</p>
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>firna<span class="w"> </span>dataset<span class="w"> </span>make-assignment<span class="w">                                      </span><span class="c1"># the default rule: a share of 0.2, E-value 0.01, clans joined</span>
-firna<span class="w"> </span>dataset<span class="w"> </span>make-assignment<span class="w"> </span>--min-sequences<span class="w"> </span><span class="m">1</span><span class="w"> </span>--link-evalue<span class="w"> </span><span class="m">0</span>.01<span class="w">  </span><span class="c1"># one seed sequence at E-value 0.01 joins two families</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>firna<span class="w"> </span>dataset<span class="w"> </span>make-assignment<span class="w">                                      </span><span class="c1"># the default rule: one seed sequence at E-value 0.01, clans joined</span>
+firna<span class="w"> </span>dataset<span class="w"> </span>make-assignment<span class="w"> </span>--min-sequences<span class="w"> </span><span class="m">3</span><span class="w"> </span>--link-evalue<span class="w"> </span><span class="m">0</span>.01<span class="w">  </span><span class="c1"># three seed sequences at E-value 0.01 join two families</span>
 firna<span class="w"> </span>dataset<span class="w"> </span>make-assignment<span class="w"> </span>--criterion<span class="w"> </span>ga<span class="w">                       </span><span class="c1"># the gathering threshold instead of an E-value</span>
 firna<span class="w"> </span>dataset<span class="w"> </span>make-assignment<span class="w"> </span>--scan<span class="w"> </span><span class="s1">'data/scans/seeds-rfam.chunk-*.tbl'</span><span class="w"> </span>--no-clans
 firna<span class="w"> </span>dataset<span class="w"> </span>make-assignment<span class="w"> </span>--link-evalue<span class="w"> </span><span class="m">1</span><span class="w"> </span>--overwrite<span class="w">           </span><span class="c1"># a looser rule, joined again from the same links</span>

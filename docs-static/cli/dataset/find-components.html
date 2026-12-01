@@ -383,9 +383,6 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Internal</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../benchmark/compare.html">firna benchmark compare</a></li>
-
-
-
 <li class="toctree-l1"><a class="reference internal" href="make-seed-fasta.html">firna dataset make-seed-fasta</a></li>
 <li class="toctree-l1"><a class="reference internal" href="link-families.html">firna dataset link-families</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">firna dataset find-components</a></li>
@@ -458,7 +455,7 @@
 <p>This is an <a class="reference internal" href="../index.html#internal-commands"><span class="std std-ref">internal command</span></a>: <a class="reference internal" href="make-assignment.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">firna</span> <span class="pre">dataset</span> <span class="pre">make-assignment</span></code></span></a> runs it with the steps before and after it in one command, and it is kept for running the steps one at a time.</p>
 <section id="synopsis">
 <h2>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading">#</a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">firna</span> <span class="n">dataset</span> <span class="n">find</span><span class="o">-</span><span class="n">components</span> <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">fraction</span> <span class="n">F</span> <span class="o">|</span> <span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">sequences</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">link</span><span class="o">-</span><span class="n">evalue</span> <span class="n">E</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">clans</span><span class="p">]</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">firna</span> <span class="n">dataset</span> <span class="n">find</span><span class="o">-</span><span class="n">components</span> <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">sequences</span> <span class="n">N</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">link</span><span class="o">-</span><span class="n">evalue</span> <span class="n">E</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">clans</span><span class="p">]</span> <span class="p">[</span><span class="n">options</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -468,22 +465,14 @@
 train, valid and test split, because a sequence of one is related to a
 sequence of another. The links come from
 <a class="reference internal" href="link-families.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">firna</span> <span class="pre">dataset</span> <span class="pre">link-families</span></code></span></a>. A link joins its two families
-when at least the share <code class="docutils literal notranslate"><span class="pre">--min-fraction</span></code> of the source family’s seed sequences
-hit the target, so that one stray hit does not join families that are not
-related, and a large family needs proportionally more hits than a small one.
-On the Rfam seed scan at an E-value of 0.01 with clans joined, a share of 0.01
-puts about a fifth of Rfam into one component of 955 families, 0.05 gives a largest
-component of 673 families, and the default of 0.2 keeps it at 175 families, with 1,372
-families in components of two or more. A family with one seed sequence is joined by a single hit.</p>
-<p><code class="docutils literal notranslate"><span class="pre">--min-sequences</span> <span class="pre">N</span></code> counts sequences instead of taking a share: a link joins its families when at least <code class="docutils literal notranslate"><span class="pre">N</span></code> of the
-source family’s seed sequences hit the target, however large the family is. On the same links, <code class="docutils literal notranslate"><span class="pre">--min-sequences</span> <span class="pre">3</span></code>
-gives 3,398 components with the largest holding 166 families, against 3,168 and 175 at the default share, and
-<code class="docutils literal notranslate"><span class="pre">--min-sequences</span> <span class="pre">1</span></code> joins 1,171 families into one component. It replaces <code class="docutils literal notranslate"><span class="pre">--min-fraction</span></code>, so give one of the two.</p>
+when at least <code class="docutils literal notranslate"><span class="pre">--min-sequences</span></code> of the source family’s seed sequences hit the target,
+however large the family is. The default is one sequence.</p>
 <p><code class="docutils literal notranslate"><span class="pre">--link-evalue</span></code> counts only the sequences at or below that E-value, which can
 be stricter than the links were made with, using the E-values the links table
 keeps. Every family of an Rfam clan is also joined, because Rfam already knows
 the clan’s families to be related. <code class="docutils literal notranslate"><span class="pre">--no-clans</span></code> leaves the clans out.</p>
-<p>A family with no link is a component of its own. This is a
+<p>A family that nothing joins is a component of its own, named by its accession, and
+<a class="reference internal" href="split-components.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">firna</span> <span class="pre">dataset</span> <span class="pre">split-components</span></code></span></a> can assign it to any split. This is a
 <a class="reference internal" href="../stage-contract.html"><span class="std std-doc">stage</span></a>.</p>
 </section>
 <section id="options">
@@ -504,35 +493,31 @@ the clan’s families to be related. <code class="docutils literal notranslate">
 <td><p></p></td>
 <td><p>Rfam.seed, for the list of families and their clans (default: data/rfam/Rfam.seed)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--min-fraction</span> <span class="pre">F</span></code></p></td>
-<td><p>0.2</p></td>
-<td><p>the share of the source family’s seed sequences that must hit the target for a link to join two families, above 0 and at most 1 (default: 0.2)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--min-sequences</span> <span class="pre">N</span></code></p></td>
+<td><p>1</p></td>
+<td><p>join two families when at least this many of the source family’s seed sequences hit the target (default: 1)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--min-sequences</span> <span class="pre">N</span></code></p></td>
-<td><p></p></td>
-<td><p>join two families when at least this many of the source family’s seed sequences hit the target, however large the family is, instead of a share of them; it replaces –min-fraction</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--link-evalue</span> <span class="pre">E</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--link-evalue</span> <span class="pre">E</span></code></p></td>
 <td><p></p></td>
 <td><p>count only sequences with an E-value of at most this, which cannot be looser than the links were made with (default: 0.01, at most 10)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-clans</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-clans</span></code></p></td>
 <td><p></p></td>
 <td><p>do not join the families of an Rfam clan (default: every family of a clan is joined)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span> <span class="pre">OUT</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span> <span class="pre">OUT</span></code></p></td>
 <td><p></p></td>
 <td><p>components table to write (default: data/graph/components.tsv)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--data-dir</span> <span class="pre">DIR</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--data-dir</span> <span class="pre">DIR</span></code></p></td>
 <td><p></p></td>
 <td><p>data folder used for every default path (default: $FIRNA_DATA, else ./data); paths given as options always win</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--overwrite</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--overwrite</span></code></p></td>
 <td><p></p></td>
 <td><p>replace the output if it already exists</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--dry-run</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--dry-run</span></code></p></td>
 <td><p></p></td>
 <td><p>print what would be read and written, then exit without writing anything</p></td>
 </tr>
@@ -566,7 +551,7 @@ the clan’s families to be related. <code class="docutils literal notranslate">
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>firna<span class="w"> </span>dataset<span class="w"> </span>find-components
-firna<span class="w"> </span>dataset<span class="w"> </span>find-components<span class="w"> </span>--min-fraction<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--link-evalue<span class="w"> </span>1e-5<span class="w"> </span>--no-clans<span class="w"> </span>--out<span class="w"> </span>data/graph/components_strict.tsv
+firna<span class="w"> </span>dataset<span class="w"> </span>find-components<span class="w"> </span>--min-sequences<span class="w"> </span><span class="m">3</span><span class="w"> </span>--link-evalue<span class="w"> </span>1e-5<span class="w"> </span>--no-clans<span class="w"> </span>--out<span class="w"> </span>data/graph/components_strict.tsv
 </pre></div>
 </div>
 </section>

@@ -383,9 +383,6 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Internal</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../benchmark/compare.html">firna benchmark compare</a></li>
-
-
-
 <li class="toctree-l1"><a class="reference internal" href="make-seed-fasta.html">firna dataset make-seed-fasta</a></li>
 <li class="toctree-l1"><a class="reference internal" href="link-families.html">firna dataset link-families</a></li>
 <li class="toctree-l1"><a class="reference internal" href="find-components.html">firna dataset find-components</a></li>
@@ -485,12 +482,14 @@ into that split, and the other stages then have those components’ rows there t
 are large in another stage can keep that stage from reaching its ratios. The share each stage got is printed
 when the split finishes. <code class="docutils literal notranslate"><span class="pre">--time-limit</span></code> bounds the solver, and a split of the real Rfam
 components takes under a second.</p>
-<p>A family with no links is a component of its own, and is split like any other component. A row with no Rfam family is
-a unit of its own, and the rows with the same sequence, ignoring case and the difference between T and U, form one
-component, so copies of one RNA are never separated. Sequences that are similar but not identical are not joined, and a
-row whose hits are all weaker than <code class="docutils literal notranslate"><span class="pre">member_evalue</span></code> is treated the same as a row with no hit. Small components are what
-the program has to fine-tune each side with, so components with no links and rows with no family tend to fall in the
-smaller sides.</p>
+<p>The ratios count rows by default. With <code class="docutils literal notranslate"><span class="pre">--split-by</span> <span class="pre">families</span></code> they count families instead: a component weighs the number
+of its families that have rows in the stage, however many rows those families hold, and rows with no family count for
+nothing. The solver and the objective are the same, and <code class="docutils literal notranslate"><span class="pre">component_0</span></code> still goes to the last split. Families differ
+greatly in size, so a split that is even in families can be far from even in rows.</p>
+<p><code class="docutils literal notranslate"><span class="pre">component_0</span></code> holds the rows with no Rfam family. A family that hits no other family is a component of its own and is assigned like any other. A row whose
+hits are all weaker than <code class="docutils literal notranslate"><span class="pre">member_evalue</span></code> is treated the same as a row with no hit. This component goes to the last split
+that has a share before the other components are assigned, and it counts towards that split’s target. When it holds more
+than that target, the target becomes what it holds, and the other splits keep their relative shares of the remaining rows.</p>
 <p>This is a <a class="reference internal" href="../stage-contract.html"><span class="std std-doc">stage</span></a>.</p>
 </section>
 <section id="options">
@@ -515,23 +514,27 @@ smaller sides.</p>
 <td><p>60</p></td>
 <td><p>how long the solver may improve the split (default: 60)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--seed</span> <span class="pre">SEED</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--split-by</span> <span class="pre">SPLIT_BY</span></code></p></td>
+<td><p>rows</p></td>
+<td><p>what the ratios count: rows for the rows of each stage, or families for the families with rows in each stage, however many rows they hold (default: rows)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--seed</span> <span class="pre">SEED</span></code></p></td>
 <td><p>0</p></td>
 <td><p>changes which of several equally good splits is chosen (default: 0)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span> <span class="pre">OUT</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span> <span class="pre">OUT</span></code></p></td>
 <td><p></p></td>
 <td><p>assignment table to write (default: data/dataset/assignment.tsv)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--data-dir</span> <span class="pre">DIR</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--data-dir</span> <span class="pre">DIR</span></code></p></td>
 <td><p></p></td>
 <td><p>data folder used for every default path (default: $FIRNA_DATA, else ./data); paths given as options always win</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--overwrite</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--overwrite</span></code></p></td>
 <td><p></p></td>
 <td><p>replace the output if it already exists</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--dry-run</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--dry-run</span></code></p></td>
 <td><p></p></td>
 <td><p>print what would be read and written, then exit without writing anything</p></td>
 </tr>
@@ -557,7 +560,7 @@ source that has no family, and a <code class="docutils literal notranslate"><spa
 <td><p>The family’s name, or the row’s name</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">component</span></code></p></td>
-<td><p>The unit’s component, which is <code class="docutils literal notranslate"><span class="pre">unmatched:&lt;sequence</span> <span class="pre">hash&gt;</span></code> for a row with no family</p></td>
+<td><p>The unit’s component, which is <code class="docutils literal notranslate"><span class="pre">component_0</span></code> for a row with no family</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">split</span></code></p></td>
 <td><p>One of the splits of the dataset config</p></td>
@@ -574,6 +577,7 @@ source that has no family, and a <code class="docutils literal notranslate"><spa
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>firna<span class="w"> </span>dataset<span class="w"> </span>split-components
+firna<span class="w"> </span>dataset<span class="w"> </span>split-components<span class="w"> </span>--split-by<span class="w"> </span>families<span class="w">   </span><span class="c1"># the ratios count families, not rows</span>
 firna<span class="w"> </span>dataset<span class="w"> </span>split-components<span class="w"> </span>--seed<span class="w"> </span><span class="m">3</span><span class="w">           </span><span class="c1"># another of the equally good splits</span>
 firna<span class="w"> </span>dataset<span class="w"> </span>split-components<span class="w"> </span>--time-limit<span class="w"> </span><span class="m">10</span><span class="w">    </span><span class="c1"># stop the solver sooner</span>
 </pre></div>

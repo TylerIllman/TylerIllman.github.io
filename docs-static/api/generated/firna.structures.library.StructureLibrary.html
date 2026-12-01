@@ -488,6 +488,9 @@ Stockholm files.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="#firna.structures.library.StructureLibrary.names" title="firna.structures.library.StructureLibrary.names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">names</span></code></a>(family)</p></td>
 <td><p>List the structure names that have an MSA for this family.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#firna.structures.library.StructureLibrary.to_dataframe" title="firna.structures.library.StructureLibrary.to_dataframe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_dataframe</span></code></a>([families])</p></td>
+<td><p>Return the structures that have an MSA as a DataFrame, one row per MSA.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -531,6 +534,19 @@ Stockholm files.</p>
 <dt class="sig sig-object py" id="firna.structures.library.StructureLibrary.names">
 <span class="sig-name descname"><span class="pre">names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">family</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#firna.structures.library.StructureLibrary.names" title="Link to this definition">#</a></dt>
 <dd><p>List the structure names that have an MSA for this family.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="firna.structures.library.StructureLibrary.to_dataframe">
+<span class="sig-name descname"><span class="pre">to_dataframe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">families</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#firna.structures.library.StructureLibrary.to_dataframe" title="Link to this definition">#</a></dt>
+<dd><p>Return the structures that have an MSA as a DataFrame, one row per MSA.</p>
+<p><code class="docutils literal notranslate"><span class="pre">families</span></code> lists the families to look in. None means every folder in the structure folder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the pattern contains {family} and no families are given, because the
+    families then cannot be listed.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -601,6 +617,7 @@ template, and the list of requested structures that have no MSA.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.structures.library.StructureLibrary.family_dir"><code class="docutils literal notranslate"><span class="pre">StructureLibrary.family_dir()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.structures.library.StructureLibrary.msa_path"><code class="docutils literal notranslate"><span class="pre">StructureLibrary.msa_path()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.structures.library.StructureLibrary.names"><code class="docutils literal notranslate"><span class="pre">StructureLibrary.names()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.structures.library.StructureLibrary.to_dataframe"><code class="docutils literal notranslate"><span class="pre">StructureLibrary.to_dataframe()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.structures.library.StructureLibrary.load"><code class="docutils literal notranslate"><span class="pre">StructureLibrary.load()</span></code></a></li>
 </ul>
 </li>

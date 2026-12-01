@@ -571,7 +571,7 @@ are listed with <code class="docutils literal notranslate"><span class="pre">mak
 <span class="n">builder</span><span class="o">.</span><span class="n">make_config</span><span class="p">([</span><span class="s1">'pretrain:rfam=data/structures'</span><span class="p">])</span>
 <span class="n">builder</span><span class="o">.</span><span class="n">seed_scan</span><span class="p">()</span>
 <span class="n">builder</span><span class="o">.</span><span class="n">link_families</span><span class="p">()</span>
-<span class="n">builder</span><span class="o">.</span><span class="n">find_components</span><span class="p">(</span><span class="n">min_fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">find_components</span><span class="p">(</span><span class="n">min_sequences</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">builder</span><span class="o">.</span><span class="n">split_components</span><span class="p">()</span>
 <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="n">builder</span><span class="o">.</span><span class="n">rows</span><span class="p">(</span><span class="s1">'pretrain'</span><span class="p">,</span> <span class="s1">'train'</span><span class="p">)</span>
@@ -580,7 +580,7 @@ are listed with <code class="docutils literal notranslate"><span class="pre">mak
 <p><code class="docutils literal notranslate"><span class="pre">make_assignment</span></code> runs <code class="docutils literal notranslate"><span class="pre">link_families</span></code>, <code class="docutils literal notranslate"><span class="pre">find_components</span></code> and <code class="docutils literal notranslate"><span class="pre">split_components</span></code> in one call, with the settings of all
 three. <code class="docutils literal notranslate"><span class="pre">download_data(include=['scans'])</span></code> fetches finished scan tables in place of <code class="docutils literal notranslate"><span class="pre">seed_scan</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">download_data</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s1">'core'</span><span class="p">,</span> <span class="s1">'scans'</span><span class="p">])</span>
-<span class="n">builder</span><span class="o">.</span><span class="n">make_assignment</span><span class="p">(</span><span class="n">min_fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">make_assignment</span><span class="p">(</span><span class="n">min_sequences</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -638,7 +638,7 @@ chain, for inspection by eye.</p>
 <p>The keywords of a step are the options of the command of the same name, with hyphens written as underscores, and they
 are given when the step is called. <code class="docutils literal notranslate"><span class="pre">help(builder.link_families)</span></code> lists them.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">link_families</span><span class="p">(</span><span class="n">link_evalue</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
-<span class="n">builder</span><span class="o">.</span><span class="n">find_components</span><span class="p">(</span><span class="n">min_fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">find_components</span><span class="p">(</span><span class="n">min_sequences</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>A step that writes one output, which is called a stage, returns the path of that output. It keeps an output that was
@@ -743,7 +743,7 @@ dataset in one data folder. Its assignment, manifest and rows are kept beside th
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assignment()</span></code></p></td>
 <td><p>Returns each unit with its name, component, split and the rows of each source.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">family_graph(min_fraction=0.2,</span> <span class="pre">link_evalue=None,</span> <span class="pre">*,</span> <span class="pre">min_sequences=None)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">family_graph(min_sequences=1,</span> <span class="pre">link_evalue=None)</span></code></p></td>
 <td><p>Returns a <code class="docutils literal notranslate"><span class="pre">networkx.Graph</span></code> of the linked families, with the component and split of each as node attributes.</p></td>
 </tr>
 </tbody>

@@ -439,7 +439,8 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">firna.io.structure_tables.</span></span><span class="sig-name descname"><span class="pre">StructureTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#firna.io.structure_tables.StructureTable" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Structures held in memory, as StructureRows, to add to, remove from and write out as tables.</p>
-<p>Rows keep the order they were added in. A row with no family is listed under <code class="docutils literal notranslate"><span class="pre">UNMATCHED</span></code>, by
+<p>Rows keep the order they were added in, and their structures are in WUSS, because a structure
+added in dot-bracket is converted. A row with no family is listed under <code class="docutils literal notranslate"><span class="pre">UNMATCHED</span></code>, by
 <code class="docutils literal notranslate"><span class="pre">families</span></code>, <code class="docutils literal notranslate"><span class="pre">family</span></code> and <code class="docutils literal notranslate"><span class="pre">remove</span></code>, and is written to <code class="docutils literal notranslate"><span class="pre">unmatched.structures.tsv</span></code>.</p>
 <p>For example:</p>
 <blockquote>
@@ -470,7 +471,7 @@ structures.write(‘out_folder’)</p>
 <td><p></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#firna.io.structure_tables.StructureTable.add" title="firna.io.structure_tables.StructureTable.add"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add</span></code></a>(name, sequence, structure[, family, source])</p></td>
-<td><p>Add one row, and return it.</p></td>
+<td><p>Add one row, with its structure in WUSS or dot-bracket, and return it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#firna.io.structure_tables.StructureTable.extend" title="firna.io.structure_tables.StructureTable.extend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extend</span></code></a>(rows)</p></td>
 <td><p>Add many rows, each a StructureRow.</p></td>
@@ -487,10 +488,13 @@ structures.write(‘out_folder’)</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#firna.io.structure_tables.StructureTable.remove" title="firna.io.structure_tables.StructureTable.remove"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove</span></code></a>(*[, name, family])</p></td>
 <td><p>Remove the rows with this name, this family or both, and return how many were removed.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#firna.io.structure_tables.StructureTable.write" title="firna.io.structure_tables.StructureTable.write"><code class="xref py py-obj docutils literal notranslate"><span class="pre">write</span></code></a>(out, *[, compress])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#firna.io.structure_tables.StructureTable.to_dataframe" title="firna.io.structure_tables.StructureTable.to_dataframe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_dataframe</span></code></a>()</p></td>
+<td><p>Return the rows as a DataFrame, in the order they were added.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#firna.io.structure_tables.StructureTable.write" title="firna.io.structure_tables.StructureTable.write"><code class="xref py py-obj docutils literal notranslate"><span class="pre">write</span></code></a>(out, *[, compress])</p></td>
 <td><p>Write one &lt;family&gt;.structures.tsv for each family, and return the paths written.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#firna.io.structure_tables.StructureTable.write_combined" title="firna.io.structure_tables.StructureTable.write_combined"><code class="xref py py-obj docutils literal notranslate"><span class="pre">write_combined</span></code></a>(out)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#firna.io.structure_tables.StructureTable.write_combined" title="firna.io.structure_tables.StructureTable.write_combined"><code class="xref py py-obj docutils literal notranslate"><span class="pre">write_combined</span></code></a>(out)</p></td>
 <td><p>Write one table of every row, with the columns family, msa, name, sequence and structure, and return its rows.</p></td>
 </tr>
 </tbody>
@@ -499,10 +503,13 @@ structures.write(‘out_folder’)</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="firna.io.structure_tables.StructureTable.add">
 <span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sequence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">structure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">family</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#firna.io.structure_tables.StructureTable.add" title="Link to this definition">#</a></dt>
-<dd><p>Add one row, and return it.</p>
+<dd><p>Add one row, with its structure in WUSS or dot-bracket, and return it.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>StructureRow</em></p>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the brackets of the structure are unbalanced.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>StructureRow</em></p>
 </dd>
 </dl>
 </dd></dl>
@@ -554,6 +561,17 @@ structures.write(‘out_folder’)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<em>StructureRow</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="firna.io.structure_tables.StructureTable.to_dataframe">
+<span class="sig-name descname"><span class="pre">to_dataframe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#firna.io.structure_tables.StructureTable.to_dataframe" title="Link to this definition">#</a></dt>
+<dd><p>Return the rows as a DataFrame, in the order they were added.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><em>DataFrame</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -655,6 +673,7 @@ renamed when complete.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.structure_tables.StructureTable.remove"><code class="docutils literal notranslate"><span class="pre">StructureTable.remove()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.structure_tables.StructureTable.families"><code class="docutils literal notranslate"><span class="pre">StructureTable.families()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.structure_tables.StructureTable.family"><code class="docutils literal notranslate"><span class="pre">StructureTable.family()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.structure_tables.StructureTable.to_dataframe"><code class="docutils literal notranslate"><span class="pre">StructureTable.to_dataframe()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.structure_tables.StructureTable.read"><code class="docutils literal notranslate"><span class="pre">StructureTable.read()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.structure_tables.StructureTable.write"><code class="docutils literal notranslate"><span class="pre">StructureTable.write()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.structure_tables.StructureTable.write_combined"><code class="docutils literal notranslate"><span class="pre">StructureTable.write_combined()</span></code></a></li>

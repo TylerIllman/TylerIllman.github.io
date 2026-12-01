@@ -383,9 +383,6 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Internal</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../benchmark/compare.html">firna benchmark compare</a></li>
-
-
-
 <li class="toctree-l1"><a class="reference internal" href="make-seed-fasta.html">firna dataset make-seed-fasta</a></li>
 <li class="toctree-l1"><a class="reference internal" href="link-families.html">firna dataset link-families</a></li>
 <li class="toctree-l1"><a class="reference internal" href="find-components.html">firna dataset find-components</a></li>
@@ -491,7 +488,7 @@ It can also be edited by hand or by a script.</p>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">"filters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"max_length"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="nt">"min_length"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_ambiguous"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span>
 <span class="w">              </span><span class="nt">"min_pairs"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"dedup"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"member_evalue"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span>
+<span class="w">  </span><span class="nt">"member_evalue"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.001</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -528,7 +525,7 @@ It can also be edited by hand or by a script.</p>
 <td><p>Drop a row whose sequence and structure repeat an earlier row of the family.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">member_evalue</span></code></p></td>
-<td><p>0.01</p></td>
+<td><p>0.001</p></td>
 <td><p>The largest E-value of a scan hit that gives a reference structure its family.</p></td>
 </tr>
 </tbody>

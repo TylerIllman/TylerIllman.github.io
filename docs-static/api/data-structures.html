@@ -507,7 +507,7 @@ and <code class="docutils literal notranslate"><span class="pre">seq_to</span></
 <td><p>Keeps the best family where hits on one sequence overlap by more than half of the shorter hit. Returns the kept and the dropped hits, each as a <code class="docutils literal notranslate"><span class="pre">HitTable</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_dataframe()</span></code></p></td>
-<td><p>Returns a DataFrame with one row per <code class="docutils literal notranslate"><span class="pre">Hit</span></code></p></td>
+<td><p>Returns a DataFrame with one row per hit. A <code class="docutils literal notranslate"><span class="pre">ReferenceHit</span></code> gives the row of the <code class="docutils literal notranslate"><span class="pre">Hit</span></code> that it holds.</p></td>
 </tr>
 </tbody>
 </table>
@@ -557,7 +557,10 @@ and <code class="docutils literal notranslate"><span class="pre">seq_to</span></
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hits()</span></code></p></td>
 <td><p>Returns every <code class="docutils literal notranslate"><span class="pre">HitResult</span></code> of the run as one list.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">improved_families(min_gain=0.0,</span> <span class="pre">baseline='rfam_seed')</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_dataframe()</span></code></p></td>
+<td><p>Returns a DataFrame of the scores, with one row for each structure on each hit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">improved_families(min_gain=0.0,</span> <span class="pre">baseline='rfam_seed')</span></code></p></td>
 <td><p>Returns the families in which a library structure’s mean MCC beats the baseline by more than <code class="docutils literal notranslate"><span class="pre">min_gain</span></code>.</p></td>
 </tr>
 </tbody>
@@ -595,10 +598,13 @@ and <code class="docutils literal notranslate"><span class="pre">seq_to</span></
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write(path,</span> <span class="pre">layer='secondary')</span></code></p></td>
 <td><p>Writes one layer of every RNA as a reference table</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">match(hits)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_dataframe(layer='secondary')</span></code></p></td>
+<td><p>Returns a DataFrame with one row per RNA and one structure layer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">match(hits)</span></code></p></td>
 <td><p>Pairs hits with the RNAs of the same name. Returns <code class="docutils literal notranslate"><span class="pre">list[ReferenceHit]</span></code> and the names with no RNA.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scoring_windows(min_gap=3,</span> <span class="pre">colon_only=False,</span> <span class="pre">missing=None,</span> <span class="pre">min_pairs=0)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scoring_windows(min_gap=3,</span> <span class="pre">colon_only=False,</span> <span class="pre">missing=None,</span> <span class="pre">min_pairs=0)</span></code></p></td>
 <td><p>Chooses each RNA’s scoring window, from <code class="docutils literal notranslate"><span class="pre">missing</span></code> when given. Returns <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">(start,</span> <span class="pre">end)}</span></code> and <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">reason}</span></code> for the RNAs left out.</p></td>
 </tr>
 </tbody>
@@ -607,7 +613,7 @@ and <code class="docutils literal notranslate"><span class="pre">seq_to</span></
 </section>
 <section id="structure-tables">
 <h2>Structure tables<a class="headerlink" href="#structure-tables" title="Link to this heading">#</a></h2>
-<p>A <code class="docutils literal notranslate"><span class="pre">StructureTable</span></code> (<code class="docutils literal notranslate"><span class="pre">io.structure_tables</span></code>) holds <code class="docutils literal notranslate"><span class="pre">StructureRow</span></code>s in memory, in the order they were added.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">StructureTable</span></code> (<code class="docutils literal notranslate"><span class="pre">io.structure_tables</span></code>) holds <code class="docutils literal notranslate"><span class="pre">StructureRow</span></code>s in memory, in the order they were added. Structures are held in WUSS: <code class="docutils literal notranslate"><span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">extend</span></code> and <code class="docutils literal notranslate"><span class="pre">read</span></code> convert a structure given in dot-bracket, so the two notations do not mix in one table. A row with no family has <code class="docutils literal notranslate"><span class="pre">family</span></code> set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, which <code class="docutils literal notranslate"><span class="pre">to_dataframe</span></code> shows as a missing value.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Member</p></th>
@@ -636,10 +642,13 @@ and <code class="docutils literal notranslate"><span class="pre">seq_to</span></
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_combined(out)</span></code></p></td>
 <td><p>Write one table with the columns <code class="docutils literal notranslate"><span class="pre">family</span></code>, <code class="docutils literal notranslate"><span class="pre">msa</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">sequence</span></code> and <code class="docutils literal notranslate"><span class="pre">structure</span></code></p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_dataframe()</span></code></p></td>
+<td><p>Return a DataFrame with one row per structure row, in the order they were added</p></td>
+</tr>
 </tbody>
 </table>
 </div>
-<p>A row with no family is a unit of its own when the dataset is split, named <code class="docutils literal notranslate"><span class="pre">unmatched:&lt;source&gt;:&lt;name&gt;</span></code> in the assignment. The rows with the same sequence are kept in one split.</p>
+<p>A row with no family is a unit of its own when the dataset is split, named <code class="docutils literal notranslate"><span class="pre">unmatched:&lt;source&gt;:&lt;name&gt;</span></code> in the assignment, and it is in <code class="docutils literal notranslate"><span class="pre">component_0</span></code>, which goes to the last split.</p>
 </section>
 </section>
 

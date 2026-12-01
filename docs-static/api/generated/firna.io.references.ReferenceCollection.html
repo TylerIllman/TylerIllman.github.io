@@ -494,10 +494,13 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#firna.io.references.ReferenceCollection.select" title="firna.io.references.ReferenceCollection.select"><code class="xref py py-obj docutils literal notranslate"><span class="pre">select</span></code></a>([names, families])</p></td>
 <td><p>Return the RNAs with these names and these family labels, such as RNaseP in ArchiveII.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">values</span></code>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#firna.io.references.ReferenceCollection.to_dataframe" title="firna.io.references.ReferenceCollection.to_dataframe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_dataframe</span></code></a>([layer])</p></td>
+<td><p>Return the RNAs as a DataFrame, one row per RNA, with one structure layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">values</span></code>()</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#firna.io.references.ReferenceCollection.write" title="firna.io.references.ReferenceCollection.write"><code class="xref py py-obj docutils literal notranslate"><span class="pre">write</span></code></a>(path[, layer])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#firna.io.references.ReferenceCollection.write" title="firna.io.references.ReferenceCollection.write"><code class="xref py py-obj docutils literal notranslate"><span class="pre">write</span></code></a>(path[, layer])</p></td>
 <td><p>Write one structure layer of every RNA as a reference table, which <code class="docutils literal notranslate"><span class="pre">read</span></code> reads back.</p></td>
 </tr>
 </tbody>
@@ -649,6 +652,23 @@ optionally family. Structures may be dot-bracket or WUSS.</p></li>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="firna.io.references.ReferenceCollection.to_dataframe">
+<span class="sig-name descname"><span class="pre">to_dataframe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'secondary'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#firna.io.references.ReferenceCollection.to_dataframe" title="Link to this definition">#</a></dt>
+<dd><p>Return the RNAs as a DataFrame, one row per RNA, with one structure layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If an RNA has no such layer.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>layer</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><em>DataFrame</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="firna.io.references.ReferenceCollection.match">
 <span class="sig-name descname"><span class="pre">match</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hits</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#firna.io.references.ReferenceCollection.match" title="Link to this definition">#</a></dt>
 <dd><p>Pair hits with the RNAs they lie on, by sequence name.</p>
@@ -754,6 +774,7 @@ bases are guessed from their annotations, and other RNAs are kept whole. An RNA 
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.references.ReferenceCollection.read_archiveii"><code class="docutils literal notranslate"><span class="pre">ReferenceCollection.read_archiveii()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.references.ReferenceCollection.read_table"><code class="docutils literal notranslate"><span class="pre">ReferenceCollection.read_table()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.references.ReferenceCollection.write"><code class="docutils literal notranslate"><span class="pre">ReferenceCollection.write()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.references.ReferenceCollection.to_dataframe"><code class="docutils literal notranslate"><span class="pre">ReferenceCollection.to_dataframe()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.references.ReferenceCollection.match"><code class="docutils literal notranslate"><span class="pre">ReferenceCollection.match()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#firna.io.references.ReferenceCollection.scoring_windows"><code class="docutils literal notranslate"><span class="pre">ReferenceCollection.scoring_windows()</span></code></a></li>
 </ul>
